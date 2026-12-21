@@ -48,7 +48,11 @@ This chapter describes the standardised workflow used to prepare occurrence data
 
 2.  **Sampling-effort bias correction.** Sampling-effort bias was addressed with a modified target group approach. target group background correction is commonly used to reduce the effect of geographically biased occurrence sampling in presence-background models [@Phillips2009Bias; @Fourcade2014Bias]. Our modification additionally weighted target group information accordingly:
 
-    a.  Seasonal overlap in recording activity between the focal species and each target group species was quantified using `phenology_overlap_weights()`. All the spider observations from dabasdati.lv were used to create target group.
+    a.  Seasonal overlap in recording activity between the focal species and each target group species was quantified using `phenology_overlap_weights()`. Target group was created from:
+    
+       - dabasdati.lv all the spider observations (except sinantropic *Eratigena atrica*, *Tegenaria domestica*, *Tegenaria sp.*, *Pholcus phalangioides*, *Steatoda grossa*, *Steatoda sp.*) were used.
+      
+       - OZOLS only observations matching codes "Krasta medniekzirneklis", "Kāpu vilkzirneklis", "Lapseņveida zirneklis", "Slaidzirneklis" in field "SPECIES_NAME_LV" were used.
 
     b.  After applying target group-specific temporal weights, group-specific sampling-density surfaces (effort-bias layer) were generated using `kde_surface()` with bandwidth respective to species home range. These functions are implemented in the R package **sdmhelpers** [@Avotins2026sdmhelpers].
 

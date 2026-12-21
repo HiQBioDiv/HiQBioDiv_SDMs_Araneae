@@ -20,6 +20,7 @@ render_expert_scores(species_result)
 <!-- BEGIN USER:expert_evaluation -->
 
 
+The expert assessment indicated excellent ecological interpretability, with ecologically meaningful response functions and a predominance of interpretable habitat characteristics. Spatial agreement was also rated as excellent, with known and field-verified sites well classified and no clearly implausible predictions identified. The predicted suitability of water bodies was considered ecologically plausible. Practical applicability was rated as high, indicating that the habitat suitability map is suitable for species conservation planning alongside other sources of information.
 
 
 <!-- END USER:expert_evaluation -->
@@ -37,7 +38,130 @@ render_prioritization_summary(species_result)
 
 
 
-Describe model-version changes here. R chunks may be included in this block.
+
+The following diagram describes version evolution during modelling. 
+Background colour codes:
+
+- **white**: branch in version evolution from the initial EGV selection up 
+until the best version;
+
+- **green**: the final version;
+
+- **grey**: other versions.
+
+All the modifications leading to the final model version are described below the 
+diagram.
+
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE, out.width='100%'}
+suppressPackageStartupMessages(library(tidyverse))
+suppressPackageStartupMessages(library(DiagrammeR))
+suppressPackageStartupMessages(library(DiagrammeRsvg))
+suppressPackageStartupMessages(library(rsvg))
+
+bombom_shema="digraph flowchart {
+  rankdir = LR
+
+
+  # node type pamatainavas
+  node [fontname = Helvetica, shape = none,style=none,fontface=bold,fontsize=6,fontcolor=white];{
+    node [label='Pamatainavas']; level0;
+    node [label='Level 1']; level1;
+    node [label='Level 2']; level2;
+    node [label='Level 3']; level3;
+    node [label='Level 4']; level4;
+    node [label='Level 5']; level5;
+    node [label='Level 6']; level6;
+    node [label='Level 7']; level7;
+    node [label='Level 8']; level8;
+  }
+
+
+  # node type 0: grupas
+  node [fontname = Helvetica, shape = rectangle,style=\"rounded\",fontface=bold,fontsize=30,fontcolor=black];{
+    node [label='DOLPLA']; sp2;
+  }
+
+  # node type: versijas
+  node [fontname = Helvetica, shape = rectangle,style=\"rounded\",fontface=bold,fontsize=30,fontcolor=black];{
+  node [label='v0b1_CE']; v0b1_CE;
+  }
+  
+
+    # node type: previous-best
+  node [fontname = Helvetica, shape = rectangle,style=\"rounded,filled\",fontface=bold,fontsize=30,fontcolor=white, fillcolor='#407F40'];{
+  node [label='v0b1_CE_HRm1']; v0b1_CE_HRm1;
+  }
+  
+
+    # specify which nodes are of the same 'rank' so that they'll be drawn at the same level
+      {rank = same; level0 sp2}
+      {rank = same; level1 v0b1_CE}
+      {rank = same; level2 v0b1_CE_HRm1}
+
+    edge[tailclip = true, headclip = true,color=white,arrowhead=none];
+      level0 -> level1
+      level1 -> level2
+      level2 -> level3
+      level3 -> level4
+      
+    edge[tailclip = true, headclip = true,color=black,arrowhead=none];
+      sp2 -> v0b1_CE
+      v0b1_CE -> v0b1_CE_HRm1
+
+}"
+
+species_code="DOLPLA"
+graph <- DiagrammeR::grViz(bombom_shema)
+
+# Persistent output directory relative to book/
+out_dir <- file.path("figures", "version_evolution")
+
+if (!dir.exists(out_dir)) {
+  dir.create(
+    out_dir,
+    recursive = TRUE,
+    showWarnings = FALSE
+  )
+}
+
+svg_file <- file.path(
+  out_dir,
+  paste0(species_code, "_version_evolution.svg")
+)
+
+pdf_file <- file.path(
+  out_dir,
+  paste0(species_code, "_version_evolution.pdf")
+)
+
+svg_txt <- DiagrammeRsvg::export_svg(graph)
+
+writeLines(
+  svg_txt,
+  svg_file
+)
+
+rsvg::rsvg_pdf(
+  svg_file,
+  pdf_file
+)
+
+if (knitr::is_html_output()) {
+
+  knitr::include_graphics(svg_file)
+
+} else if (knitr::is_latex_output()) {
+
+  knitr::include_graphics(pdf_file)
+}
+
+
+```
+
+**v0b1_CE -> v0b1_CE_HRm1**
+
+Bandwidth used in effort-bias layer creation changed from 3 to 1
 
 
 
