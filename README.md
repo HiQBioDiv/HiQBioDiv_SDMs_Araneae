@@ -1,6 +1,6 @@
 # HiQBioDiv_SDMs_Araneae
 
-Species distribution modelling and spatial conservation prioritisation results for molluscs in Latvia.
+Species distribution modelling and spatial conservation prioritisation results for Araneae in Latvia.
 
 Result [repozitory](https://doi.org/10.5281/zenodo.24971116)
 
