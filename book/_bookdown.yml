@@ -7,6 +7,6 @@ rmd_files:
   - "01-TerminologyAcronyms.Rmd"
   - "02-Workflow.Rmd"
   - "03-SpeciesAccounts.Rmd"
-  - "species/BOMBOM.Rmd"
-  - "species/CORAUS.Rmd"
+  - "species/ARCCIN.Rmd"
+  - "species/DOLPLA.Rmd"
   - "04-References.Rmd"
